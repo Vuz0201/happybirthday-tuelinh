@@ -1,0 +1,532 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Tuệ Linh</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #101522;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.card {
+    width: 100%;
+    max-width: 650px;
+    min-height: 750px;
+    background: #b9e2f8;
+    border: 2px solid white;
+    border-radius: 12px;
+    text-align: center;
+    padding: 25px 15px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 25px #8dc8ef;
+}
+
+h1 {
+    color: #315d83;
+    font-size: clamp(27px, 7vw, 38px);
+    font-style: italic;
+    text-shadow: 2px 3px 4px white;
+    animation: appear 1s ease both;
+}
+
+.date {
+    color: #527c9d;
+    letter-spacing: 5px;
+    margin-top: 15px;
+}
+
+.name {
+    color: #315d83;
+    font-size: 26px;
+    font-weight: bold;
+    margin-top: 25px;
+    animation: appear 1s ease 0.5s both;
+}
+
+/* ===== BÁNH KEM ===== */
+
+.cake {
+    position: relative;
+    width: 260px;
+    height: 190px;
+    margin: 65px auto 0;
+}
+
+/* Đĩa bánh */
+
+.plate {
+    position: absolute;
+    bottom: 0;
+    left: -15px;
+    width: 290px;
+    height: 8px;
+    border-radius: 20px;
+    background: white;
+    transform: scaleX(0);
+    transform-origin: center;
+    animation: plateIn .5s ease .3s forwards;
+}
+
+/* Lớp bánh dưới */
+
+.layer1 {
+    position: absolute;
+    bottom: 8px;
+    left: 0;
+    width: 260px;
+    height: 45px;
+    background: #986354;
+    border-radius: 5px 5px 3px 3px;
+    box-shadow: inset 0 -8px #74483e;
+    transform: scaleY(0);
+    transform-origin: bottom;
+    animation: layerIn .7s ease .8s forwards;
+}
+
+/* Lớp bánh giữa */
+
+.layer2 {
+    position: absolute;
+    bottom: 53px;
+    left: 0;
+    width: 260px;
+    height: 35px;
+    background: #b47c68;
+    box-shadow: inset 0 -7px #89594e;
+    transform: scaleY(0);
+    transform-origin: bottom;
+    animation: layerIn .7s ease 1.6s forwards;
+}
+
+/* Lớp bánh trên */
+
+.layer3 {
+    position: absolute;
+    bottom: 88px;
+    left: 0;
+    width: 260px;
+    height: 22px;
+    background: #986354;
+    border-radius: 8px 8px 0 0;
+    box-shadow: inset 0 -5px #74483e;
+    transform: scaleY(0);
+    transform-origin: bottom;
+    animation: layerIn .6s ease 2.4s forwards;
+}
+
+/* Kem phủ */
+
+.cream {
+    position: absolute;
+    bottom: 105px;
+    left: 0;
+    width: 260px;
+    height: 25px;
+    background: #fff8e9;
+    border-radius: 15px 15px 8px 8px;
+    z-index: 3;
+    transform: scaleX(0);
+    transform-origin: center;
+    animation: creamIn .8s ease 3s forwards;
+}
+
+/* Kem chảy xuống */
+
+.drip {
+    position: absolute;
+    top: 15px;
+    width: 15px;
+    background: #fff8e9;
+    border-radius: 0 0 10px 10px;
+    height: 0;
+}
+
+.d1 {
+    left: 30px;
+    animation: dripIn .6s ease 3.8s forwards;
+    --drip-height: 38px;
+}
+
+.d2 {
+    left: 90px;
+    animation: dripIn .6s ease 4s forwards;
+    --drip-height: 25px;
+}
+
+.d3 {
+    left: 155px;
+    animation: dripIn .6s ease 4.2s forwards;
+    --drip-height: 42px;
+}
+
+.d4 {
+    left: 205px;
+    animation: dripIn .6s ease 4.4s forwards;
+    --drip-height: 30px;
+}
+
+@keyframes plateIn {
+    to { transform: scaleX(1); }
+}
+
+@keyframes layerIn {
+    to { transform: scaleY(1); }
+}
+
+@keyframes creamIn {
+    to { transform: scaleX(1); }
+}
+
+@keyframes dripIn {
+    to { height: var(--drip-height); }
+}
+
+/* ===== NẾN ===== */
+
+.candle {
+    position: absolute;
+    bottom: 130px;
+    width: 13px;
+    height: 55px;
+    background: repeating-linear-gradient(
+        45deg,
+        white 0px,
+        white 5px,
+        #83c9f4 5px,
+        #83c9f4 10px
+    );
+    border-radius: 4px;
+    z-index: 5;
+    transform: scaleY(0);
+    transform-origin: bottom;
+}
+
+.c1 {
+    left: 65px;
+    animation: candleIn .6s ease 4.8s forwards;
+}
+
+.c2 {
+    left: 123px;
+    animation: candleIn .6s ease 5.2s forwards;
+}
+
+.c3 {
+    left: 181px;
+    animation: candleIn .6s ease 5.6s forwards;
+}
+
+@keyframes candleIn {
+    to { transform: scaleY(1); }
+}
+
+/* Ngọn lửa */
+
+.flame {
+    position: absolute;
+    width: 17px;
+    height: 25px;
+    top: -27px;
+    left: -2px;
+    background: #ffb52e;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #ffb52e;
+    opacity: 0;
+    animation:
+        lightUp .5s ease 6.3s forwards,
+        flicker .3s infinite alternate 6.8s;
+}
+
+@keyframes lightUp {
+    to { opacity: 1; }
+}
+
+@keyframes flicker {
+    to {
+        transform: scale(1.2) rotate(8deg);
+        box-shadow: 0 0 25px #ffcf70;
+    }
+}
+
+.off {
+    display: none;
+}
+
+/* ===== LỜI CHÚC ===== */
+
+.message {
+    color: #315d83;
+    font-size: 17px;
+    line-height: 2;
+    margin: 35px auto 15px;
+    max-width: 500px;
+    padding: 0 8px;
+    opacity: 0;
+    animation: messageIn 1.2s ease 6.8s forwards;
+}
+
+@keyframes messageIn {
+    to {
+        opacity: 1;
+    }
+}
+
+button {
+    background: white;
+    border: none;
+    color: #467da6;
+    padding: 13px 25px;
+    border-radius: 30px;
+    font-size: 16px;
+    margin: 10px 5px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px #6c9dbb55;
+}
+
+button:hover {
+    background: #e4f5ff;
+}
+
+#result {
+    color: #315d83;
+    font-size: 21px;
+    font-weight: bold;
+    margin: 15px;
+    min-height: 30px;
+}
+
+.footer {
+    color: #527c9d;
+    font-style: italic;
+    margin-top: 15px;
+}
+
+/* ===== TRÁI TIM BAY ===== */
+
+.heart {
+    position: absolute;
+    bottom: -30px;
+    color: #ff6d9e;
+    font-size: 27px;
+    animation: fly 4s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes fly {
+    to {
+        transform: translateY(-800px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ===== PHÁO GIẤY ===== */
+
+.confetti {
+    position: absolute;
+    top: -20px;
+    width: 9px;
+    height: 13px;
+    animation: fall 3s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(850px) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* ===== ĐIỆN THOẠI ===== */
+
+@media (max-width: 400px) {
+    .cake {
+        transform: scale(.85);
+        transform-origin: top center;
+        margin-bottom: -25px;
+    }
+
+    .message {
+        font-size: 15px;
+    }
+
+    .name {
+        font-size: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+
+    <h1>Happy Birthday!</h1>
+
+    <div class="date">20 · 12 · 2026</div>
+
+    <div class="name">Hoàng Tuệ Linh</div>
+
+    <!-- BÁNH KEM -->
+
+    <div class="cake">
+
+        <div class="plate"></div>
+
+        <div class="layer1"></div>
+
+        <div class="layer2"></div>
+
+        <div class="layer3"></div>
+
+        <div class="cream">
+            <div class="drip d1"></div>
+            <div class="drip d2"></div>
+            <div class="drip d3"></div>
+            <div class="drip d4"></div>
+        </div>
+
+        <!-- NẾN -->
+
+        <div class="candle c1">
+            <div class="flame"></div>
+        </div>
+
+        <div class="candle c2">
+            <div class="flame"></div>
+        </div>
+
+        <div class="candle c3">
+            <div class="flame"></div>
+        </div>
+
+    </div>
+
+    <!-- LỜI CHÚC -->
+
+    <div class="message">
+        Chúc Tuệ Linh Mau Ăn Chóng Lớn<br>
+        Tuổi Mới Rực Rỡ<br>
+        Ngập Tràn Tiếng Cười<br>
+        Luôn Vui Tươi<br>
+        Sớm Zìa Việt Nam Đi Chơi Với Vuz &gt;&lt;
+    </div>
+
+    <button onclick="blow()">Thổi nến nào!</button>
+
+    <div id="result"></div>
+
+    <button onclick="again()">Thắp nến lại</button>
+
+    <div class="footer">
+        Made with love ♡ Especially for you!
+    </div>
+
+</div>
+
+<script>
+
+let blown = false;
+
+function blow() {
+
+    if (blown) return;
+
+    blown = true;
+
+    // TẮT NẾN
+
+    document.querySelectorAll(".flame").forEach(f => {
+        f.classList.add("off");
+    });
+
+    document.getElementById("result").innerHTML =
+        "HAPPY BIRTHDAY TUỆ LINH!";
+
+    const card = document.getElementById("card");
+
+    const colors = [
+        "#ffffff",
+        "#ffcf70",
+        "#f78fba",
+        "#7cbded",
+        "#a9e8cf"
+    ];
+
+    // PHÁO GIẤY
+
+    for (let i = 0; i < 90; i++) {
+
+        let p = document.createElement("div");
+
+        p.className = "confetti";
+
+        p.style.left = Math.random() * 100 + "%";
+
+        p.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        p.style.animationDelay = Math.random() * 2 + "s";
+
+        card.appendChild(p);
+
+        setTimeout(() => p.remove(), 5500);
+    }
+
+    // TRÁI TIM BAY
+
+    for (let i = 0; i < 25; i++) {
+
+        let h = document.createElement("div");
+
+        h.className = "heart";
+
+        h.innerHTML = "♥";
+
+        h.style.left = Math.random() * 95 + "%";
+
+        h.style.animationDelay = Math.random() * 2 + "s";
+
+        card.appendChild(h);
+
+        setTimeout(() => h.remove(), 6000);
+    }
+
+}
+
+// THẮP NẾN LẠI
+
+function again() {
+
+    blown = false;
+
+    document.querySelectorAll(".flame").forEach(f => {
+        f.classList.remove("off");
+    });
+
+    document.getElementById("result").innerHTML = "";
+
+    document.querySelectorAll(".confetti, .heart")
+        .forEach(e => e.remove());
+
+}
+
+</script>
+
+</body>
+</html>
